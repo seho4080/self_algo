@@ -33,7 +33,7 @@ L = int(input())
 # 방향전환 정보들 
 turn_time = [list(map(str, input().split())) for _ in range(L)]
 turn_time = [(int(x), c) for x, c in turn_time]
-
+turn_time.sort()  # 시간 순 정렬
 # 초기 상태
 start = (0, 0)
 # 열: True, 행: False
@@ -51,7 +51,15 @@ x, y = 0, 0
 # 방향 전환 시그널?
 idx = 0  
 
+DIRECTIONS = [
+    (True, 1),   # →
+    (False, 1),  # ↓
+    (True, -1),  # ←
+    (False, -1)  # ↑
+]
+
 while True:
+    # 냅다 시간 더 해 버리기~
     time += 1
 
     # 다음 위치 계산
@@ -86,14 +94,25 @@ while True:
     # 위치 갱신
     x, y = nx, ny
 
-    # 방향 전환 시
+    # # 방향 전환 시
+    # if idx < len(turn_time) and time == turn_time[idx][0]:
+    #     rot = turn_time[idx][1]
+    #     state = not state
+    #     if rot == 'L':
+    #         # 방향 바꿔 버리기 ~
+    #         direction *= -1
+    #     # 'D'는 방향 유지
+    #     idx += 1
+
+    # 방향 전환 시 (딕셔너리로 하면 더 편함)
     if idx < len(turn_time) and time == turn_time[idx][0]:
         rot = turn_time[idx][1]
-        state = not state
+        i = DIRECTIONS.index((state, direction))
         if rot == 'L':
-            # 방향 바꿔 버리기 ~
-            direction *= -1
-        # 'D'는 방향 유지
+            i = (i - 1) % 4
+        else:  # 'D'
+            i = (i + 1) % 4
+        state, direction = DIRECTIONS[i]
         idx += 1
 
 print(time)
