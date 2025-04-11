@@ -17,8 +17,8 @@ for tc in range(1, T+1):
 
     for i in range(N):
         for j in range(N):
-            if rc_map[i][j]=="X":
-                start = (i,j)
+            if rc_map[i][j] == "X":
+                start = (i, j)
             if rc_map[i][j] == "Y":
                 end_point = (i, j)
 
@@ -29,27 +29,36 @@ for tc in range(1, T+1):
         where_to_go.append(order)
     # 가야할 방향
     direction = 0
+    # 출발 위치
+    x, y = start
+    for go in where_to_go:
+        for step in go:
+            # 앞으로 가라는거임
+            if step == "A":
+                dx, dy = directions[direction]
+                nx = dx + x
+                ny = dy + y
+            # nx, ny가 벽 일 때 아무것도 안함
+            if 0 <= nx < N and 0 <= ny < N and rc_map[nx][ny] != "T":
+                x, y = nx, ny
+
+            # 우회전하라는 거임
+            if step == "R":
+                direction += 1
+                direction %= 4
+
+            # 좌회전 하라는 거임
+            if step == "L":
+                direction -= 1
+                if direction < 0:
+                    direction = 3
+                direction %= 4
 
 
-    if order[0].pop == "A":
-        dx, dy = directions[direction]
-    # nx, ny가 벽 일 때 아무것도 안함
-    if rc_map[nx][ny]=="T":
-        nx, ny -= dx,dy
-
-
-    if order[0].pop == "R":
-        direction += 1
-        direction %= 4
-    if order[0].pop == "L":
-        direction -= 1
-        if direction < 0:
-            direction = 3
-        direction %= 4
-
-
-
-
+        if x == end_point[0] and y == end_point[1]:
+            print(1)
+        else:
+            print(0)
 
 
 
