@@ -9,4 +9,12 @@
 # 최소회전 + 최단거리
 # 값을 확인하면서 갈까?
 # start, end 값은 정해져 있으니까
+import sys
+sys.stdin = open("sample_input.txt")
 
+T = int(input())
+
+for tc in range(1, T+1):
+    N, K = map(int, input().split())
+    start_map = [list(map(int, input().split())) for _ in range(N)]
+    start, end = 0, 0
