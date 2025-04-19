@@ -9,6 +9,8 @@
 # 최소회전 + 최단거리
 # 값을 확인하면서 갈까?
 # start, end 값은 정해져 있으니까
+import sys
+sys.stdin = open("sample_input.txt")
 
 from itertools import combinations
 
