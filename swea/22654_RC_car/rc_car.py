@@ -31,6 +31,9 @@ for tc in range(1, T+1):
     direction = 0
     # 출발 위치
     x, y = start
+    # 도착여부 파악
+    results= []
+
     for go in where_to_go:
         for step in go:
             # 앞으로 가라는거임
@@ -56,9 +59,9 @@ for tc in range(1, T+1):
 
 
         if x == end_point[0] and y == end_point[1]:
-            print(1)
+            results.append(1)
         else:
-            print(0)
+            results.append(0)
 
 
 
