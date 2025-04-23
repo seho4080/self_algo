@@ -1,0 +1,22 @@
+N = int(input())
+num_list = list(map(int, input().split()))
+X = int(input())
+
+num_list.sort()
+
+count = 0
+left = 0
+right = N - 1
+
+while left < right:
+    total = num_list[left] + num_list[right]
+    if total == X:
+        count += 1
+        left += 1
+        right -= 1
+    elif total < X:
+        left += 1
+    else:
+        right -= 1
+
+print(count)
