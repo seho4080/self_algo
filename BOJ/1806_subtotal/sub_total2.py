@@ -16,6 +16,8 @@ if max(num_list)>=S:
     print(1)
 else:
     temp_shortest=1
+    # while조건에서 문제 생김
+    # 여기서 끝낼거 아니면 while내부에서 끝내야 함
     while left<N-1 and right<=N:
         # print(shortest)
 
